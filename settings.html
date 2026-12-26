@@ -1,0 +1,71 @@
+<div id="cs-drawer" class="inline-drawer">
+    <div class="inline-drawer-toggle inline-drawer-header" role="button" tabindex="0" aria-controls="cs-quick-panel" aria-expanded="false">
+        <b><i class="fa-solid fa-closed-captioning" aria-hidden="true"></i> 映词 · 双语电影字幕</b>
+        <div class="inline-drawer-icon fa-solid fa-circle-chevron-down down" aria-label="展开或折叠映词"></div>
+    </div>
+    <div class="inline-drawer-content" id="cs-quick-panel">
+        <div class="cs-quick">
+            <label><input type="checkbox" data-cs-enable> 启用字幕</label>
+            <button type="button" class="menu_button" data-cs-open><i class="fa-solid fa-sliders" aria-hidden="true"></i> 字幕设置</button>
+        </div>
+        <small>将已有的双语台词排成字幕。仅改变聊天显示。</small>
+    </div>
+</div>
+<div class="cs-studio">
+    <header>
+        <div class="cs-heading"><i class="fa-regular fa-closed-captioning" aria-hidden="true"></i>
+            <h2 id="cs-title">映词</h2><span>CineSubs</span>
+        </div>
+        <div class="cs-modes" role="group" aria-label="排版模式">
+            <button type="button" data-cs-mode="ruby">行内注音</button>
+            <button type="button" data-cs-mode="block">电影字幕</button>
+        </div>
+        <label class="cs-toggle"><input type="checkbox" data-cs-enable>启用字幕</label>
+        <button type="button" class="cs-icon" data-cs-close aria-label="关闭字幕设置" title="关闭"><i class="fa-solid fa-xmark" aria-hidden="true"></i></button>
+    </header>
+    <div class="cs-workspace">
+        <section class="cs-look" aria-label="试映与样式">
+            <div class="cs-caption"><strong>实时试映</strong>
+                <div data-cs-scenes role="group" aria-label="预览光线">
+                    <button type="button" data-cs-scene="day" aria-pressed="false">白昼</button>
+                    <button type="button" data-cs-scene="dusk" aria-pressed="true">黄昏</button>
+                    <button type="button" data-cs-scene="night" aria-pressed="false">夜景</button>
+                </div>
+            </div>
+            <div class="cs-screen" data-cs-light="dusk"><div class="cs-stage"></div></div>
+            <div class="cs-gallery">
+                <div class="cs-caption">
+                    <strong data-cs-gallery-title>注音样式</strong>
+                    <button type="button" class="cs-link" data-cs-save><i class="fa-regular fa-bookmark" aria-hidden="true"></i> 另存样式</button>
+                </div>
+                <div class="cs-presets" role="group" aria-label="内置样式"></div>
+                <div class="cs-shelf" hidden>
+                    <select aria-label="我的样式" data-cs-library></select>
+                    <button type="button" class="cs-icon" data-cs-delete aria-label="删除所选样式" title="删除所选样式"><i class="fa-regular fa-trash-can" aria-hidden="true"></i></button>
+                </div>
+                <div class="cs-note" role="status" data-cs-status></div>
+            </div>
+        </section>
+        <section class="cs-edit" aria-label="字幕参数">
+            <nav aria-label="设置分类">
+                <button type="button" data-cs-page="reading" aria-pressed="false">注音</button>
+                <button type="button" data-cs-page="layout" aria-pressed="true">排版</button>
+                <button type="button" data-cs-page="rubyFont" aria-pressed="false">字形</button>
+                <button type="button" data-cs-page="font" aria-pressed="false">字形</button>
+                <button type="button" data-cs-page="effects" aria-pressed="false">底衬与光影</button>
+                <button type="button" data-cs-page="rules" aria-pressed="false">识别</button>
+            </nav>
+            <div class="cs-fields">
+                <section data-cs-panel="reading" hidden></section>
+                <section data-cs-panel="rubyFont" hidden></section>
+                <section data-cs-panel="layout"></section>
+                <section data-cs-panel="font" hidden></section>
+                <section data-cs-panel="effects" hidden></section>
+                <section data-cs-panel="rules" hidden></section>
+            </div>
+        </section>
+    </div>
+    <footer><span><i class="fa-solid fa-check" aria-hidden="true"></i> 设置自动保存</span>
+        <button type="button" data-cs-reset class="cs-link"><i class="fa-solid fa-arrow-rotate-left" aria-hidden="true"></i> 恢复默认样式</button>
+    </footer>
+</div>

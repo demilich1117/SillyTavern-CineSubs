@@ -1,0 +1,100 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="460" viewBox="0 0 1000 460">
+  <title>海岸线的末班车</title>
+  <style>
+    svg { --zenith:#56567e; --air:#ee927b; --light:#ffd392; --orb:#fff3c3; --cloud:#ffdfaf;
+      --ridge:#9d6980; --hill:#694c6a; --shore:#41344e; --sea:#776078; --rail:#241f35; --ink:#15172b;
+      --lamp:#ffdc99; --car:#433347; --stars:0; --glow:.55 }
+    #night:target ~ g { --zenith:#0b1230; --air:#234778; --light:#9a83a6; --orb:#fff7de; --cloud:#a2c3ea;
+      --ridge:#494e77; --hill:#2e345f; --shore:#17244e; --sea:#162f56; --rail:#131a32; --ink:#090e20;
+      --lamp:#ffce7a; --car:#172448; --stars:1; --glow:.14 }
+    #day:target ~ g { --zenith:#73afcb; --air:#b6dbeb; --light:#fff7dc; --orb:#fffdef; --cloud:#fff;
+      --ridge:#b1bfbd; --hill:#829fa6; --shore:#5c7987; --sea:#8ebac3; --rail:#527381; --ink:#abc5c9;
+      --lamp:#e9fcf5; --car:#77a0af; --stars:0; --glow:.48 }
+  </style>
+  <view id="night" viewBox="0 0 1000 460"/>
+  <view id="day" viewBox="0 0 1000 460"/>
+  <g>
+    <defs>
+      <linearGradient id="sky" x2="0" y2="1">
+        <stop stop-color="var(--zenith)"/><stop offset=".62" stop-color="var(--air)"/><stop offset="1" stop-color="var(--light)"/>
+      </linearGradient>
+      <radialGradient id="halo">
+        <stop stop-color="var(--orb)"/><stop offset=".45" stop-color="var(--light)" stop-opacity=".6"/><stop offset="1" stop-color="var(--light)" stop-opacity="0"/>
+      </radialGradient>
+      <linearGradient id="water" x2="0" y2="1">
+        <stop stop-color="var(--light)"/><stop offset=".7" stop-color="var(--sea)"/><stop offset="1" stop-color="var(--hill)"/>
+      </linearGradient>
+      <linearGradient id="bleed" x2="0" y2="1">
+        <stop stop-color="var(--ink)" stop-opacity="0"/><stop offset="1" stop-color="var(--ink)"/>
+      </linearGradient>
+      <pattern id="lit" width="89" height="32" patternUnits="userSpaceOnUse">
+        <path d="M0 0h89v32H0z" fill="var(--car)"/>
+        <path fill="var(--lamp)" d="M3 3h13v22H3zm18 0h13v22H21zm20 0h20v20H41zm22 0h20v20H63z"/>
+        <path fill="var(--air)" opacity=".65" d="M3 4h13v8H3zm18 0h13v8H21zm20 0h20v6H41z"/>
+        <path fill="var(--rail)" d="M6 23q2-7 6-3l2 5H6zm45-1 2-6q-2-6 2-6t2 6l3 6zM65 23v-5l4-2q-2-6 2-6t2 6l4 3v4z"/>
+      </pattern>
+      <g id="pole" fill="var(--rail)" stroke="var(--rail)">
+        <path d="M-5 380 -2 0H3L6 380Z"/>
+        <path stroke-width="5" d="M-38 24H42M-30 56H30M0 116H56"/>
+        <path fill="none" stroke-width="2" d="M-34 24 0 49 36 24M-25 56 0 86 24 56M0 144 48 116M-30 22v-9m12 9V12m38 10V12m12 10V13"/>
+        <path d="M-14 64h9v26h-9zm20 6h13v22H6zm-7-66h4v18h-4"/>
+      </g>
+      <g id="carriage">
+        <path fill="var(--car)" d="M0 51V4q0-9 18-10h215q15 0 16 11v46Z"/>
+        <path d="M8-6h234M7 28h238" stroke="var(--air)" stroke-width="3"/>
+        <path d="M6 0h235v25H6z" fill="url(#lit)"/>
+        <path d="M0 33h249v10H0zM11-6h42v-4H11zm170 0h44v-5h-44z" fill="var(--rail)"/>
+        <path d="M40 0v48m85-48v48m87-48v48" stroke="var(--rail)" stroke-width="2"/>
+      </g>
+      <filter id="grain">
+        <feTurbulence type="fractalNoise" baseFrequency=".64" numOctaves="3" stitchTiles="stitch"/>
+        <feColorMatrix type="saturate" values="0"/>
+      </filter>
+    </defs>
+    <path d="M0 0h1000v245H0z" fill="url(#sky)"/>
+    <circle cx="699" cy="168" r="232" fill="url(#halo)" opacity="var(--glow)"/>
+    <circle cx="699" cy="168" r="43" fill="var(--orb)"/>
+    <path stroke="var(--cloud)" stroke-width="3" stroke-linecap="round" stroke-dasharray=".1 121 .1 35 .1 232 .1 48 .1 144" opacity="var(--stars)" d="M24 35 968 84M11 94 990 13M81 17 954 151M175 122 960 50"/>
+    <g fill="var(--cloud)" opacity=".46">
+      <path d="m0 76 63 1 29-8 88 6 26-3 80 20 96 14-170-8-62 1L0 91zM132 106l130 4 108 15-112-9z"/>
+      <path d="m1000 86-51 12-32-6-69 7-22 10-111 22 136-10 98 1 51-7zm-602 67 38-7 13-5 37 1 41 8z"/>
+      <path d="m541 173 142 4 52-3 113 7-101 1-54-2-82 1zm55-7 58-2 32 3z"/>
+    </g>
+    <g fill="none" stroke="var(--shore)" stroke-width="2.5">
+      <path d="M473 91q11 0 15 7 4-10 15-12m-73 27q7 0 10 5 3-7 11-9m83-41q6 0 9 4 3-7 10-8"/>
+    </g>
+    <path fill="var(--ridge)" d="M0 181 79 142l31 6 17-5 92 41 65-18 82 21 79-8 47 19 26-1 49 15 56-6 48 12 94-18 55-22 36 5 77-36 67 11V250H0Z"/>
+    <path fill="var(--hill)" d="M0 138 80 162 150 167 243 198 372 209 402 206 494 222 561 223 622 238 735 231 851 197 903 187 933 177 1000 174V247H0Z"/>
+    <path fill="url(#water)" d="M0 235h1000v127H0z"/>
+    <path fill="var(--orb)" opacity=".8" d="M632 237h132l-82 3 75 3-46 1 29 4-96-3 27-2zm-24 15 104-3 77 4-57-1-75 4zm31 12 40-6 72 2-41 2 21 6zm17 11 28-5 83 4-68 2-6 4zm-68 10 160-4-63 4 42 3h-78z"/>
+    <path d="M23 253h256m118-3h76m60 18h42m161 29h96m42-38h70m-411 21h-77" stroke="var(--light)" stroke-width="2" opacity=".8"/>
+    <g fill="var(--shore)">
+      <path d="M0 221h75v-10h41v-17h22v13h41v-9h32v-11h28v22h38v9h30v-27h22v29h16v-10h40v11h25v7h49v-3h34v7l79 10-572 9zm1000-49-78 23-32 22-66 8-15 11-41 9h232z"/>
+      <path d="M336 193h2v31h-2zm-5 5h14v2h-14zm517 10h12v23h-12zm-2-3 8-6 8 6z"/>
+    </g>
+    <g stroke="var(--lamp)" stroke-width="4" stroke-dasharray="6 13 9 21 3 15 7 18 6 12 1 27">
+      <path d="M16 226h435M62 218h271M858 229h129"/>
+    </g>
+    <use href="#pole" transform="translate(885 -7) scale(1.12)"/>
+    <use href="#pole" transform="translate(206 68) scale(.88)"/>
+    <g fill="none" stroke="var(--rail)" stroke-width="2.5">
+      <path d="M-10 48Q90 88 177 88 558 167 853 15L1010 0M-24 54Q113 95 224 88 548 198 918 15L1008 2M0 106Q96 124 179 118 543 239 855 57L1013 34"/>
+      <path d="M0 132Q97 177 252 171 569 235 938 123L1003 120M0 164 1000 224" stroke-width="1.6"/>
+      <path d="M554 210V326m-10-116h42m-32 41 28-41m155 22v90m-8-90h32m-24 29 19-29" stroke-width="4"/>
+      <path d="M0 209 554 210 741 231 1000 220"/>
+    </g>
+    <g transform="matrix(.98 0.055 0 1 -14 244)">
+      <use href="#carriage" x="-200"/><use href="#carriage" x="53"/><use href="#carriage" x="306"/>
+      <path d="M540-5q21-1 22 10v46h-22z" fill="var(--car)"/>
+      <path d="M543 0h14l1 21h-15z" fill="var(--lamp)"/>
+      <circle cx="556" cy="33" r="4" fill="#ffe4a3"/>
+      <path d="M150-11 170-29 187-11m-26-18h18m220 18 17-18 17 18m-26-18h18" stroke="var(--rail)" stroke-width="3" fill="none"/>
+    </g>
+    <path d="M0 288 618 320 1000 314V460H0Z" fill="var(--rail)"/>
+    <path d="M0 302 622 324 1000 319M0 319 624 331 1000 325" stroke="var(--hill)" stroke-width="3"/>
+    <path fill="var(--ink)" d="M0 304 67 312 152 335 194 328 378 356 500 350 536 353 590 347 609 352 766 331 849 324 891 314 954 304 1000 266V460H0Z"/>
+    <path fill="none" stroke="var(--rail)" stroke-width="6" d="M659 339v-35l349-37M711 298v52m54-59v46m69-54v44m80-55v45m-295 19 381-40"/>
+    <path fill="url(#bleed)" d="M0 232h1000v228H0Z"/>
+    <path d="M0 0h1000v460H0z" filter="url(#grain)" opacity=".095"/>
+  </g>
+</svg>

@@ -1,0 +1,455 @@
+/* The same cue renders in chat, in the projection and on the style buttons. */
+:is(#chat .mes_text, #cs-dialog) .cs-cue {
+    display: flex;
+    flex-direction: column;
+    box-sizing: border-box;
+    width: var(--cs-size);
+    min-width: 0;
+    max-width: var(--cs-width);
+    margin: var(--cs-margin) var(--cs-right) var(--cs-margin) var(--cs-left);
+    padding: var(--cs-padding) min(6%, calc(1.6 * var(--cs-padding)));
+    align-items: stretch;
+    gap: var(--cs-gap);
+    background: var(--cs-bg);
+    border: solid var(--cs-edge);
+    border-width: var(--cs-border);
+    border-radius: var(--cs-radius);
+    text-align: var(--cs-align);
+    font-size: inherit;
+    text-indent: 0;
+    text-transform: none;
+    white-space: normal;
+    overflow-wrap: anywhere;
+    word-break: normal;
+    text-wrap: balance;
+}
+:is(#chat .mes_text, #cs-dialog) .cs-cue > :is(.cs-src, .cs-tr) {
+    line-height: var(--cs-height);
+    /* ST's default body.noShadows * is !important. Only opt our two lines back in. */
+    text-shadow: var(--cs-shadow) !important;
+    -webkit-text-stroke: var(--cs-stroke);
+    paint-order: stroke fill;
+    min-width: 0;
+    margin: 0;
+    padding: 0;
+    color: var(--cs-src-color);
+    font-family: var(--cs-src-font, inherit);
+    font-size: var(--cs-src-size);
+    font-weight: var(--cs-src-weight);
+    letter-spacing: var(--cs-src-spacing);
+    font-style: var(--cs-src-style);
+    display: var(--cs-src-show);
+}
+:is(#chat .mes_text, #cs-dialog) .cs-cue > .cs-tr {
+    color: var(--cs-tr-color);
+    font-family: var(--cs-tr-font, inherit);
+    font-size: var(--cs-tr-size);
+    font-weight: var(--cs-tr-weight);
+    letter-spacing: var(--cs-tr-spacing);
+    font-style: var(--cs-tr-style);
+    display: var(--cs-tr-show);
+}
+
+/* Native ruby aligns the main reading with adjacent narration. */
+:is(#chat .mes_text, #cs-dialog) ruby.cs-reading {
+    ruby-position: over;
+    ruby-align: center;
+    ruby-overhang: none;
+    vertical-align: baseline;
+    font: inherit;
+    color: inherit;
+    white-space: normal;
+    overflow-wrap: anywhere;
+}
+:is(#chat .mes_text, #cs-dialog) ruby.cs-reading > span {
+    font-size: inherit;
+    font-family: var(--cs-main-font, inherit);
+    font-weight: var(--cs-main-weight, inherit);
+    font-style: var(--cs-main-style);
+    color: var(--cs-main-color);
+    letter-spacing: var(--cs-main-spacing);
+}
+:is(#chat .mes_text, #cs-dialog) ruby.cs-reading > :is(span, rt) {
+    text-shadow: var(--cs-ruby-shadow) !important;
+    -webkit-text-stroke: var(--cs-ruby-stroke);
+    paint-order: stroke fill;
+    background-color: var(--cs-ruby-bg);
+    border-radius: var(--cs-ruby-radius);
+    box-decoration-break: clone;
+    -webkit-box-decoration-break: clone;
+}
+:is(#chat .mes_text, #cs-dialog) ruby.cs-reading > rt {
+    font-size: var(--cs-note-size);
+    font-weight: var(--cs-note-weight);
+    font-family: var(--cs-note-font, inherit);
+    font-style: var(--cs-note-style);
+    line-height: 1.35;
+    color: var(--cs-note-color);
+    opacity: var(--cs-note-opacity);
+    ruby-align: center;
+    text-align: center;
+    letter-spacing: var(--cs-note-spacing);
+    white-space: normal;
+    overflow-wrap: anywhere;
+}
+
+#cs-drawer .cs-quick, #cs-drawer label, #cs-drawer button {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+#cs-drawer .cs-quick { justify-content: space-between; flex-wrap: wrap; }
+#cs-drawer button { width: auto; min-height: 40px; padding: 6px 12px; }
+#cs-drawer .cs-quick { padding-block: 4px; }
+#cs-drawer small { display: block; padding-bottom: 12px; opacity: .8; }
+#cs-drawer label { cursor: pointer; min-height: 40px; }
+
+/* A dark surround keeps the brightness reference stable across chat themes. */
+#cs-dialog {
+    --cs-matte: #141519;
+    --cs-panel: #1b1c21;
+    --cs-control: #27282e;
+    --cs-border: #35363d;
+    --cs-text: #f6f3ed;
+    --cs-soft: #d5d4d3;
+    --cs-muted: #a5a5af;
+    --cs-amber: #ffcf82;
+    --cs-alert: #ffa78d;
+    --cs-round: 8px;
+    --cs-pad: 24px;
+    color-scheme: dark;
+    color: var(--cs-text);
+    text-shadow: none;
+    text-align: left;
+    font: 14px/1.5 "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+    background: var(--cs-matte);
+    border: 1px solid var(--cs-border);
+    border-radius: 18px;
+    width: min(1000px, 96vw);
+    max-width: none;
+    max-height: none;
+    height: min(700px, 94vh);
+    height: min(700px, 94dvh);
+    padding: 0;
+    margin: auto;
+    overflow: hidden;
+}
+#cs-dialog::backdrop { background: rgba(6, 7, 11, .72); }
+#cs-dialog *, #cs-dialog { box-sizing: border-box; }
+#cs-dialog [hidden] { display: none !important; }
+#cs-dialog :is(h2, h3, p, label, nav, form) { margin: 0; padding: 0; }
+#cs-dialog :is(button, input, select, textarea) {
+    box-shadow: none;
+    border: 1px solid transparent;
+    border-radius: var(--cs-round);
+    padding: 0 10px;
+    margin: 0;
+    min-width: 0;
+    min-height: 40px;
+    height: auto;
+    line-height: 1.4;
+    font: inherit;
+    color: inherit;
+    text-shadow: none;
+    background: transparent;
+    cursor: pointer;
+    transition: background-color .14s, color .14s, border-color .14s;
+}
+#cs-dialog :is(select, textarea, input[type="text"]) {
+    width: 100%;
+    background: var(--cs-control);
+    border-color: var(--cs-border);
+    color: var(--cs-text);
+    appearance: auto;
+}
+#cs-dialog select option { color: var(--cs-text); background: var(--cs-panel); }
+#cs-dialog :is(textarea, input[type="text"]) { cursor: text; }
+#cs-dialog textarea { display: block; padding: 8px 10px; resize: vertical; min-height: 72px; max-height: 180px; }
+#cs-dialog ::placeholder { color: var(--cs-muted); }
+#cs-dialog :is(button, select, textarea, input):focus-visible {
+    outline: 2px solid var(--cs-amber);
+    outline-offset: 1px;
+}
+#cs-dialog button:hover:not(:disabled) { background-color: var(--cs-control); color: var(--cs-text); }
+#cs-dialog button:active:not(:disabled) { background-color: var(--cs-border); }
+#cs-dialog button:disabled { opacity: .4; cursor: default; }
+#cs-dialog .cs-studio { display: flex; flex-direction: column; height: 100%; }
+#cs-dialog :is(header, footer, .cs-caption, .cs-heading, .cs-toggle, .cs-shelf, .cs-save-box) {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+#cs-dialog header {
+    padding: 12px var(--cs-pad);
+    border-bottom: 1px solid var(--cs-border);
+}
+#cs-dialog .cs-heading { flex: 1; }
+#cs-dialog .cs-heading i { color: var(--cs-amber); font-size: 26px; }
+#cs-dialog h2 { font-size: 21px; font-weight: 650; color: var(--cs-text); letter-spacing: .06em; }
+#cs-dialog .cs-heading span { font: 600 15px Georgia, serif; color: var(--cs-muted); letter-spacing: .05em; }
+#cs-dialog .cs-modes {
+    display: flex;
+    gap: 4px;
+    padding: 3px;
+    background: var(--cs-control);
+    border-radius: 10px;
+    margin-right: auto;
+}
+#cs-dialog .cs-modes button { color: var(--cs-soft); padding-inline: 18px; }
+#cs-dialog .cs-modes button[aria-pressed="true"] { background-color: var(--cs-amber); color: var(--cs-matte); font-weight: 600; }
+#cs-dialog[data-cs-flow="ruby"] .cs-stage { padding-bottom: 24px; }
+#cs-dialog .cs-stage ruby.cs-reading { text-shadow: inherit !important; }
+#cs-dialog .cs-icon { font-size: 18px; width: 40px; padding: 0; color: var(--cs-soft); }
+#cs-dialog .cs-toggle { cursor: pointer; min-height: 40px; gap: 8px; }
+#cs-dialog input[type="checkbox"] {
+    appearance: none;
+    width: 35px;
+    min-height: unset;
+    height: 20px;
+    padding: 2px;
+    flex: none;
+    background: var(--cs-border);
+    border: none;
+    border-radius: 20px;
+    display: block;
+    filter: none;
+}
+#cs-dialog input[type="checkbox"]::after { content: none; }
+#cs-dialog input[type="checkbox"]::before {
+    content: "";
+    display: block;
+    width: 16px;
+    height: 16px;
+    border-radius: 50%;
+    background: var(--cs-text);
+    box-shadow: none;
+    transform: none;
+    clip-path: none;
+    transition: transform .14s ease-out;
+}
+#cs-dialog input[type="checkbox"]:checked { background: var(--cs-amber); }
+#cs-dialog input[type="checkbox"]:checked::before { transform: translateX(15px); background: var(--cs-matte); }
+#cs-dialog footer {
+    justify-content: space-between;
+    padding: 4px var(--cs-pad);
+    font-size: 13px;
+    border-top: 1px solid var(--cs-border);
+    color: var(--cs-muted);
+}
+#cs-dialog footer span i { margin-right: 6px; }
+#cs-dialog .cs-link { color: var(--cs-soft); font-size: 13px; }
+#cs-dialog .cs-link i { margin-right: 4px; }
+#cs-dialog .cs-workspace { display: grid; grid-template-columns: 54% 46%; flex: 1; min-height: 0; }
+#cs-dialog :is(.cs-look, .cs-fields, .cs-gallery) {
+    min-width: 0;
+    min-height: 0;
+    scrollbar-color: var(--cs-border) transparent;
+    scrollbar-width: thin;
+    overscroll-behavior: contain;
+}
+#cs-dialog .cs-look { overflow-y: auto; padding: 12px var(--cs-pad) var(--cs-pad); }
+#cs-dialog .cs-caption { justify-content: space-between; margin: 0 0 8px; }
+#cs-dialog .cs-caption strong { color: var(--cs-text); font-size: 16px; font-weight: 600; }
+#cs-dialog [data-cs-scenes] { display: flex; gap: 2px; }
+#cs-dialog [data-cs-scene] { color: var(--cs-muted); padding: 0 10px; font-size: 13px; }
+#cs-dialog [data-cs-scene][aria-pressed="true"] { background-color: var(--cs-control); color: var(--cs-amber); }
+#cs-dialog .cs-screen {
+    aspect-ratio: 2.18;
+    background: var(--cs-matte) url("./scene.svg") center center / cover no-repeat;
+    border-radius: 10px;
+    display: grid;
+    align-items: end;
+    grid-template-columns: minmax(0, 1fr);
+    overflow: auto;
+    scrollbar-width: thin;
+}
+#cs-dialog .cs-screen[data-cs-light="day"] { background-image: url("./scene.svg#day"); }
+#cs-dialog .cs-screen[data-cs-light="night"] { background-image: url("./scene.svg#night"); }
+#cs-dialog .cs-stage {
+    padding: 10px;
+    font-size: var(--mainFontSize, 16px);
+    text-align: center;
+    white-space: pre-line;
+    overflow-wrap: anywhere;
+    line-height: 1.7;
+    color: white;
+    text-shadow: 0 1px 3px #08090d, 0 0 2px #08090d !important;
+}
+#cs-dialog .cs-gallery { margin-top: 16px; }
+#cs-dialog [data-cs-save] { color: var(--cs-amber); }
+#cs-dialog .cs-presets {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 10px;
+}
+#cs-dialog .cs-preset {
+    display: flex;
+    flex-direction: column;
+    text-align: center;
+    position: relative;
+    border-color: var(--cs-border);
+    padding: 0;
+    background-color: var(--cs-panel);
+    overflow: hidden;
+}
+#cs-dialog .cs-mini {
+    background: linear-gradient(#161b2680, #17192824), url("./scene.svg") center 49% / cover no-repeat;
+    width: 100%;
+    min-height: 58px;
+    display: grid;
+    align-items: center;
+    padding: 0 8px;
+}
+#cs-dialog .cs-mini-line { font-size: 17px; min-width: 0; }
+#cs-dialog .cs-mini .cs-cue {
+    --cs-gap: 1px;
+    --cs-tr-size: 16px;
+    --cs-src-size: 11px;
+    --cs-height: 1.15;
+    --cs-margin: 0;
+    --cs-padding: 4px;
+    --cs-radius: 4px;
+}
+#cs-dialog .cs-name { padding: 5px 8px; width: 100%; font-size: 13px; }
+#cs-dialog .cs-preset[aria-pressed="true"] { border-color: var(--cs-amber); color: var(--cs-amber); }
+#cs-dialog .cs-preset[aria-pressed="true"]::after {
+    content: "✓";
+    position: absolute;
+    top: 0;
+    right: 0;
+    color: var(--cs-matte);
+    background: var(--cs-amber);
+    border-radius: 0 0 0 8px;
+    width: 20px;
+    font: 700 13px/19px "Segoe UI", sans-serif;
+}
+#cs-dialog .cs-shelf { margin-top: 12px; gap: 4px; }
+#cs-dialog .cs-save-box { margin: 4px 0 12px; gap: 4px; }
+#cs-dialog .cs-save-box button { white-space: nowrap; }
+#cs-dialog .cs-primary { background-color: var(--cs-amber); color: var(--cs-matte); font-weight: 600; }
+#cs-dialog .cs-edit {
+    min-width: 0;
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+    background: var(--cs-panel);
+    border-left: 1px solid var(--cs-border);
+}
+#cs-dialog nav {
+    display: flex;
+    padding: 8px var(--cs-pad) 0;
+    border-bottom: 1px solid var(--cs-border);
+}
+#cs-dialog nav button {
+    flex: 1 1 auto;
+    padding: 0 8px;
+    min-height: 48px;
+    color: var(--cs-muted);
+    font-size: 15px;
+    border-radius: 0;
+    border-bottom: 2px solid transparent;
+    white-space: nowrap;
+}
+#cs-dialog nav button[aria-pressed="true"] { color: var(--cs-amber); border-bottom-color: currentColor; font-weight: 600; }
+#cs-dialog [data-cs-page="gallery"] { display: none; }
+#cs-dialog .cs-fields { overflow-y: auto; padding: 0 var(--cs-pad) var(--cs-pad); }
+#cs-dialog .cs-section { padding: 18px 0; }
+#cs-dialog .cs-section + .cs-section { border-top: 1px solid var(--cs-border); }
+#cs-dialog h3 { font-size: 15px; font-weight: 600; color: var(--cs-text); margin: 0 0 8px; }
+#cs-dialog .cs-field {
+    min-height: 44px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    color: var(--cs-soft);
+}
+#cs-dialog .cs-field + .cs-field { margin-top: 4px; }
+#cs-dialog .cs-field > span { min-width: 5em; }
+#cs-dialog [data-cs-panel="reading"] .cs-range > span { min-width: 6em; white-space: nowrap; }
+#cs-dialog .cs-checkbox { flex-direction: row-reverse; justify-content: space-between; cursor: pointer; }
+#cs-dialog .cs-textarea { display: grid; gap: 8px; }
+#cs-dialog output {
+    color: var(--cs-muted);
+    font: 13px/1.4 Consolas, monospace;
+    font-variant-numeric: tabular-nums;
+    min-width: 55px;
+    text-align: right;
+    white-space: nowrap;
+}
+#cs-dialog input[type="range"] {
+    padding: 0;
+    border: 0;
+    width: 100%;
+    appearance: none;
+    accent-color: var(--cs-amber);
+    background: linear-gradient(to right, var(--cs-amber) var(--cs-progress), var(--cs-border) var(--cs-progress)) no-repeat center / 100% 4px;
+}
+#cs-dialog input[type="range"]::-webkit-slider-thumb {
+    appearance: none;
+    background: var(--cs-amber);
+    width: 15px;
+    height: 15px;
+    border: 2px solid var(--cs-panel);
+    border-radius: 50%;
+    box-shadow: none;
+    margin: 0;
+}
+#cs-dialog .cs-color output { margin-left: auto; }
+#cs-dialog input[type="color"] { appearance: auto; width: 62px; height: 40px; padding: 2px; background: transparent; }
+#cs-dialog input[type="color"]::-webkit-color-swatch-wrapper { padding: 3px; }
+#cs-dialog input[type="color"]::-webkit-color-swatch { border-radius: 5px; border-color: var(--cs-border); }
+#cs-dialog :is(.cs-note, .cs-warning) { font-size: 13px; line-height: 1.65; color: var(--cs-muted); margin-top: 8px; overflow-wrap: anywhere; }
+#cs-dialog .cs-warning { color: var(--cs-alert); }
+#cs-dialog :is(.cs-note, .cs-warning):empty { display: none; }
+
+@media (min-width: 761px) {
+    #cs-dialog .cs-studio header { display: grid; grid-template-columns: 1fr auto 1fr auto; }
+    #cs-dialog .cs-toggle { justify-self: end; }
+}
+@media (min-width: 761px) and (min-height: 630px) {
+    #cs-dialog .cs-look { display: flex; flex-direction: column; padding-bottom: 0; }
+    #cs-dialog .cs-screen { flex: none; }
+    #cs-dialog .cs-gallery { overflow-y: auto; padding: 3px 3px 16px; }
+}
+@media (max-width: 760px) {
+    #cs-dialog {
+        --cs-pad: 16px;
+        width: min(560px, 98vw);
+        height: min(810px, 97vh);
+        height: min(810px, 97dvh);
+        border-radius: 14px;
+    }
+    #cs-dialog header { padding-block: 4px 8px; gap: 4px; flex-wrap: wrap; }
+    #cs-dialog .cs-modes { order: 5; width: 100%; }
+    #cs-dialog .cs-modes button { flex: 1; padding: 0 4px; min-height: 36px; }
+    #cs-dialog .cs-heading { gap: 8px; }
+    #cs-dialog h2 { font-size: 18px; }
+    #cs-dialog .cs-heading span { font-size: 13px; }
+    #cs-dialog .cs-workspace { display: flex; flex-direction: column; }
+    #cs-dialog .cs-look, #cs-dialog .cs-edit { display: contents; }
+    #cs-dialog .cs-look > .cs-caption { margin: 4px var(--cs-pad); }
+    #cs-dialog .cs-screen { margin: 0 var(--cs-pad); flex: none; max-height: 26dvh; }
+    #cs-dialog .cs-gallery { order: 4; margin: 0; padding: 8px var(--cs-pad) var(--cs-pad); overflow-y: auto; }
+    #cs-dialog:not([data-cs-tab="gallery"]) .cs-gallery, #cs-dialog[data-cs-tab="gallery"] .cs-fields { display: none; }
+    #cs-dialog [data-cs-page="gallery"] { display: block; }
+    #cs-dialog nav { padding: 4px 8px 0; }
+    #cs-dialog nav button { font-size: 14px; padding: 0 4px; min-height: 44px; }
+    #cs-dialog .cs-fields { background: var(--cs-panel); }
+    #cs-dialog .cs-presets { gap: 8px; }
+    #cs-dialog .cs-field { gap: 8px; }
+    #cs-dialog .cs-name { padding-block: 6px; }
+    #cs-dialog footer { padding-block: 1px; }
+}
+@media (max-width: 360px) {
+    #cs-dialog .cs-heading span { display: none; }
+    #cs-dialog { --cs-pad: 10px; }
+    #cs-dialog nav button { font-size: 13px; }
+}
+@media (max-height: 520px) {
+    #cs-dialog .cs-studio { overflow-y: auto; }
+    #cs-dialog .cs-workspace { flex: none; }
+    #cs-dialog :is(.cs-look, .cs-fields, .cs-gallery) { overflow-y: visible; }
+}
+@media (prefers-reduced-motion: reduce) {
+    #cs-dialog *, #cs-dialog input[type="checkbox"]::before { transition: none; }
+}
