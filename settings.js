@@ -9,7 +9,7 @@ export const fonts = {
 };
 
 export const defaultReading = Object.freeze({
-    primary: 'translation', noteSize: 65, noteOpacity: 85, marks: true,
+    primary: 'translation', notePosition: 'over', noteSize: 65, noteOpacity: 85, marks: true,
     noteFont: 'host', noteWeight: 400, noteTint: false, noteColor: '#ffda88', noteSpacing: 0, noteItalic: false,
     mainFont: 'host', mainWeight: 0, mainTint: false, mainColor: '#ffda70', mainSpacing: 0, mainItalic: false,
     stroke: 0, strokeColor: '#121316', shadow: 0, shadowColor: '#040609',
@@ -77,6 +77,7 @@ export const ranges = {
 };
 const choices = {
     primary: ['translation', 'source'],
+    notePosition: ['over', 'under'],
     noteFont: Object.keys(fonts), mainFont: Object.keys(fonts),
     noteWeight: [300, 400, 500, 600, 700, 800, 900], mainWeight: [0, 300, 400, 500, 600, 700, 800, 900],
     sizing: ['relative', 'fixed'],
@@ -155,7 +156,7 @@ function effects(s, prefix) {
 export function styleVariables(style, reading = defaultReading) {
     const s = style;
     const vars = {
-        'note-size': reading.noteSize + '%', 'note-opacity': reading.noteOpacity / 100,
+        'note-position': reading.notePosition, 'note-size': reading.noteSize + '%', 'note-opacity': reading.noteOpacity / 100,
         ...effects(reading, 'ruby-'), ...effects(s, ''),
         align: s.align, width: s.width + '%', gap: s.gap + 'px', margin: s.margin + 'px',
         height: s.height / 100, padding: s.padding + 'px',

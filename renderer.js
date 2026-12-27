@@ -1,10 +1,74 @@
 import { parseDialogue } from './parser.js';
 import { styleVariables } from './settings.js';
 
+// Only marks at the edges shift the centre. Apostrophes, decimal points and
+// pauses inside a line are part of the run that the reader sees.
+export function edgeBalance(text, width) {
+    const start = text.match(/^[\p{P}\s]+/u)?.[0] ?? '';
+    if (start.length === text.length) return 0;
+    const end = text.match(/[\p{P}\s]+$/u)?.[0] ?? '';
+    // A leading quote may kern against the first letter (e.g. “A).
+    const first = String.fromCodePoint(text.codePointAt(start.length));
+    const leading = start ? width(start + first) - width(first) : 0;
+    return leading - (end ? width(end) : 0);
+}
+
+let ruler;
+function measureLine(element) {
+    const css = getComputedStyle(element);
+    const text = element.textContent;
+    ruler.font = css.font || [css.fontStyle, css.fontWeight, css.fontSize, css.fontFamily].join(' ');
+    ruler.letterSpacing = css.letterSpacing === 'normal' ? '0px' : css.letterSpacing;
+    const width = value => ruler.measureText(value).width;
+    return {
+        em: parseFloat(css.fontSize),
+        width: width(text),
+        balance: edgeBalance(text, width) * (css.direction === 'rtl' ? -1 : 1),
+    };
+}
+
+// Read fonts in one batch after insertion. Padding the annotation lets native
+// ruby reserve the right width even when it is wider than the main text.
+const unaligned = new Set();
+function alignPending() {
+    ruler ??= document.createElement('canvas').getContext('2d');
+    const changes = [];
+    for (const ruby of unaligned) {
+        if (!ruler || !ruby.isConnected || !ruby.firstElementChild || ruby.closest('dialog:not([open])')) continue;
+        const base = measureLine(ruby.firstElementChild);
+        const note = measureLine(ruby.lastElementChild);
+        if (!base.em || !note.em) continue;
+        const delta = base.balance - note.balance;
+        // Keep short replies together at line ends. Let longer cues wrap.
+        const compact = Math.max(base.width, note.width + Math.abs(delta)) <= 6 * base.em;
+        // Bound the extra space for unusually long runs of punctuation.
+        const offset = Math.max(-4 * base.em, Math.min(4 * base.em, delta)) / note.em;
+        changes.push({ ruby, compact, offset });
+    }
+    unaligned.clear();
+    for (const { ruby, compact, offset } of changes) {
+        ruby.classList.toggle('cs-compact', compact);
+        ruby.lastElementChild.style.setProperty('--cs-balance', offset + 'em');
+    }
+}
+
+function queueReading(ruby) {
+    if (!unaligned.size) queueMicrotask(alignPending);
+    unaligned.add(ruby);
+}
+
+export function alignReadings(root) {
+    root.querySelectorAll('ruby.cs-reading').forEach(queueReading);
+}
+
 export function applyStyle(element, style, reading) {
+    let typographyChanged = false;
     for (const [key, value] of Object.entries(styleVariables(style, reading))) {
+        if (element.style.getPropertyValue('--cs-' + key) === String(value)) continue;
+        if (/^(main|note)-(font|weight|style|spacing|size)$/.test(key)) typographyChanged = true;
         element.style.setProperty('--cs-' + key, value);
     }
+    if (typographyChanged) alignReadings(element);
 }
 
 export function makeCue({ source, translation }, order, reading) {
@@ -18,6 +82,7 @@ export function makeCue({ source, translation }, order, reading) {
         base.textContent = reading.marks ? '“' + main + '”' : main;
         note.textContent = small;
         ruby.append(base, note);
+        queueReading(ruby);
         return ruby;
     }
     const cue = document.createElement('span');
@@ -211,6 +276,8 @@ export function watchChat(chat, settings, getContext) {
         schedule();
     }
     const { eventSource, eventTypes } = getContext();
+    const fontsReady = () => alignReadings(chat);
+    document.fonts.addEventListener('loadingdone', fontsReady);
     const onStop = () => finish();
     eventSource.on(eventTypes.CHARACTER_MESSAGE_RENDERED, finish);
     eventSource.on(eventTypes.GENERATION_STOPPED, onStop);
@@ -223,6 +290,7 @@ export function watchChat(chat, settings, getContext) {
         destroy() {
             cancelAnimationFrame(frame);
             observer.disconnect();
+            document.fonts.removeEventListener('loadingdone', fontsReady);
             eventSource.removeListener(eventTypes.CHARACTER_MESSAGE_RENDERED, finish);
             eventSource.removeListener(eventTypes.GENERATION_STOPPED, onStop);
             eventSource.removeListener(eventTypes.GENERATION_ENDED, onStop);

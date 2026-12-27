@@ -52,7 +52,7 @@
 
 /* Native ruby aligns the main reading with adjacent narration. */
 :is(#chat .mes_text, #cs-dialog) ruby.cs-reading {
-    ruby-position: over;
+    ruby-position: var(--cs-note-position, over);
     ruby-align: center;
     ruby-overhang: none;
     vertical-align: baseline;
@@ -79,6 +79,8 @@
     -webkit-box-decoration-break: clone;
 }
 :is(#chat .mes_text, #cs-dialog) ruby.cs-reading > rt {
+    padding-left: max(0px, var(--cs-balance, 0px));
+    padding-right: max(0px, -1 * var(--cs-balance, 0px));
     font-size: var(--cs-note-size);
     font-weight: var(--cs-note-weight);
     font-family: var(--cs-note-font, inherit);
@@ -91,6 +93,10 @@
     letter-spacing: var(--cs-note-spacing);
     white-space: normal;
     overflow-wrap: anywhere;
+}
+:is(#chat .mes_text, #cs-dialog) ruby.cs-reading.cs-compact,
+:is(#chat .mes_text, #cs-dialog) ruby.cs-reading.cs-compact > rt {
+    white-space: nowrap;
 }
 
 #cs-drawer .cs-quick, #cs-drawer label, #cs-drawer button {

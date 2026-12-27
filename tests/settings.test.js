@@ -90,3 +90,25 @@ test('the two libraries can save different styles under the same name', () => {
     s.savedReadings[0].style.noteSize = 82;
     assert.equal(copy.savedReadings[0].style.noteSize, 73);
 });
+test('existing settings and saved ruby styles stay above by default', () => {
+    const old = loadSettings({
+        reading: { primary: 'source', noteSize: 71 },
+        savedReadings: [{ name: '旧样式', style: { marks: false } }],
+    });
+    assert.equal(old.reading.notePosition, 'over');
+    assert.equal(old.reading.noteSize, 71);
+    assert.equal(old.savedReadings[0].style.notePosition, 'over');
+    assert.equal(old.savedReadings[0].style.marks, false);
+    assert.equal(loadSettings({ reading: { notePosition: 'invalid' } }).reading.notePosition, 'over');
+});
+test('below-line annotations survive saving and move independently of the main language', () => {
+    for (const primary of ['source', 'translation']) {
+        const s = loadSettings({ reading: { primary, notePosition: 'under' } });
+        s.savedReadings.push({ name: '下方', style: { ...s.reading } });
+        const restored = loadSettings(storeSettings({}, s));
+        assert.equal(restored.reading.primary, primary);
+        assert.equal(styleVariables(restored.style, restored.reading)['note-position'], 'under');
+        assert.equal(restored.savedReadings[0].style.notePosition, 'under');
+        assert.equal(loadSettings().reading.notePosition, 'over');
+    }
+});

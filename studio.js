@@ -1,6 +1,6 @@
 import { parseDialogue, parseTemplates } from './parser.js';
 import { defaultReading, fonts, normalizeStyle, presets, ranges, readingPresets } from './settings.js';
-import { applyStyle, decorate, makeCue } from './renderer.js';
+import { alignReadings, applyStyle, decorate, makeCue } from './renderer.js';
 
 const sample = flow => flow === 'block' ? '“We still have time.”（我们还有时间。）'
     : '“Wait.”（等等。）她拉住他的袖口。“Stay.”（留下来。）';
@@ -59,16 +59,17 @@ function buildFields(dialog) {
 
     section('reading', '行内注音');
     select('primary', '正文使用', { translation: '中文译文', source: '外语原文' });
+    select('notePosition', '小字位置', { over: '上方', under: '下方' });
     range('noteSize', '小字比例');
     range('noteOpacity', '小字不透明度');
     check('marks', '台词加引号');
-    note('台词跟随正文字号，另一种语言标在台词上方。');
+    note('小字对准台词文字的中心，首尾标点不参与居中。');
     section('reading', '配色');
     check('mainTint', '单独设置台词颜色');
     color('mainColor', '台词颜色');
     check('noteTint', '单独设置小字颜色');
     color('noteColor', '小字颜色');
-    for (const [prefix, title] of [['main', '正文台词'], ['note', '上方小字']]) {
+    for (const [prefix, title] of [['main', '正文台词'], ['note', '注音小字']]) {
         section('rubyFont', title);
         select(prefix + 'Font', '字体', fontOptions);
         select(prefix + 'Weight', '字重', prefix === 'main' ? { 0: '跟随正文', ...weights } : weights);
@@ -252,8 +253,8 @@ export async function mountStudio(context, settings, change) {
     const builtins = () => isRuby() ? readingPresets : presets;
     function presetStyle(style) {
         if (!isRuby()) return style;
-        const { primary, marks, noteSize } = settings.reading;
-        return { ...style, primary, marks, noteSize };
+        const { primary, marks, noteSize, notePosition } = settings.reading;
+        return { ...style, primary, marks, noteSize, notePosition };
     }
     function showPresets() {
         $('.cs-presets').replaceChildren(...builtins().map(({ name, style }) => {
@@ -287,7 +288,11 @@ export async function mountStudio(context, settings, change) {
             hide(prefix + 'Scale', settings.style.sizing !== 'relative');
             hide(prefix + 'Size', settings.style.sizing !== 'fixed');
         }
-        all('.cs-preset').forEach((b, i) => b.setAttribute('aria-pressed', equal({ style: presetStyle(builtins()[i].style) })));
+        all('.cs-preset').forEach((b, i) => {
+            const style = presetStyle(builtins()[i].style);
+            b.setAttribute('aria-pressed', equal({ style }));
+            if (isRuby()) b.querySelector('.cs-mini').style.setProperty('--cs-note-position', style.notePosition);
+        });
         library.value = String(saved().findIndex(equal));
         remove.disabled = library.value === '-1';
     }
@@ -416,7 +421,11 @@ export async function mountStudio(context, settings, change) {
         example.value = sample(settings.flow);
         testSample();
     };
-    drawer.querySelector('[data-cs-open]').onclick = () => dialog.showModal();
+    const alignPreview = () => alignReadings(dialog);
+    drawer.querySelector('[data-cs-open]').onclick = () => {
+        dialog.showModal();
+        alignPreview();
+    };
     const header = drawer.querySelector('.inline-drawer-header');
     const arrow = header.querySelector('.inline-drawer-icon');
     const state = new MutationObserver(() => header.setAttribute('aria-expanded', arrow.classList.contains('up')));
@@ -429,11 +438,13 @@ export async function mountStudio(context, settings, change) {
     };
     showMode();
     media.addEventListener('change', resize);
+    document.fonts.addEventListener('loadingdone', alignPreview);
     document.querySelector('#extensions_settings2, #extensions_settings').append(drawer);
     document.body.append(dialog);
     return () => {
         state.disconnect();
         media.removeEventListener('change', resize);
+        document.fonts.removeEventListener('loadingdone', alignPreview);
         dialog.close();
         dialog.remove();
         drawer.remove();

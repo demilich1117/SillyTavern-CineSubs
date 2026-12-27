@@ -5,7 +5,7 @@
     "css": "style.css",
     "author": "demilich1117",
     "homePage": "https://github.com/demilich1117/SillyTavern-CineSubs",
-    "version": "1.0.0",
+    "version": "1.1.0",
     "hooks": {
         "disable": "shutdown",
         "delete": "shutdown"
